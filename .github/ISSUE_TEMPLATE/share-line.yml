@@ -1,0 +1,31 @@
+name: Share a rail line
+description: Usually opened by the mod with everything filled in
+title: "Rail line: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! This will be **public** and shows your GitHub name.
+        Please do not share secret or private tunnels.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: For example where it goes, like "Cree to Notus". Letters, numbers and spaces, up to 40 characters.
+    validations:
+      required: false
+  - type: textarea
+    id: line
+    attributes:
+      label: Line data
+      description: Filled in by the mod, please leave it as it is.
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Permission
+      options:
+        - label: This line is open for everyone, or its owner agreed to share it
+          required: true

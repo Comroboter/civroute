@@ -1,0 +1,31 @@
+name: Community line
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: community-lines
+  cancel-in-progress: false
+
+jobs:
+  line:
+    # Only issues from the form. Labels can only be set by people with write or triage access.
+    if: >-
+      contains(github.event.issue.body, '### Line data') && github.event.issue.state == 'open' &&
+      (github.event.action != 'labeled' || github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check or add the line
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/lines.py workflow

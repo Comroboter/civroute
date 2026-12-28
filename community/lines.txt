@@ -1,0 +1,2 @@
+# CivRoute community rail lines. Added by the workflow after review, please do not edit by hand.
+# id, date, blocks per second, height at start and end, stops (1 start, 2 end), name, points
