@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for sharing! This will be **public** and shows your GitHub name.
-        Please do not share secret or private tunnels.
+        Please do not share secret or private tunnels and entrances.
   - type: input
     id: name
     attributes:
@@ -18,7 +18,7 @@ body:
     id: line
     attributes:
       label: Line data
-      description: Filled in by the mod, please leave it as it is.
+      description: The line, how its ends connect and the ways in that you know. The mod fills this in, please leave it as it is. If it is empty, the mod has copied the data for you, so just paste it here.
       render: text
     validations:
       required: true
@@ -27,5 +27,5 @@ body:
     attributes:
       label: Permission
       options:
-        - label: This line is open for everyone, or its owner agreed to share it
+        - label: This line and the ways in are open for everyone, or the owner agreed to share them
           required: true
